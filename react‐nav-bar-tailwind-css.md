@@ -11,7 +11,7 @@ This is a React component for a navbar, which displays a logo, menu icon, and a 
 import React from 'react';
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBars } from '@fortawesome/free-solid-svg-icons';
+import { faBars, faX } from '@fortawesome/free-solid-svg-icons';
 
 function Navbar() {
     const [isNavOpen, setIsNavOpen] = useState(false);
@@ -24,12 +24,12 @@ function Navbar() {
         <header className="bg-black">
             <nav className="flex justify-between text-white h-14 items-center relative z-10">
                 <div className="logo text-2xl mx-4"><a href="/">NewsToday</a></div>
-                <div className="menu md:hidden"><FontAwesomeIcon onClick={onToggle} icon={faBars} className="cursor-pointer mx-4 text-lg" /></div>
+                <div className="menu md:hidden"><FontAwesomeIcon onClick={onToggle} icon={!isNavOpen? faBars: faX} className="cursor-pointer mx-4 text-lg" /></div>
                 <div className={`md:static absolute z-[-1] bg-black md:min-h-fit min-h-[50vh] left-0 md:w-auto w-full flex items-center ${isNavOpen ? 'top-[9%]' : 'top-[-100vh]'}`}>
                     <ul className="md:flex md:flex-row flex-row m-auto space-y-8 md:space-y-0">
-                        <li className="menuItems mx-4"><a className="md:px-3 md:py-2 hover:text-red-500 active:text-gray-400 " href="">Home</a></li>
-                        <li className="menuItems mx-4"><a className="md:px-3 md:py-2 hover:text-red-500 active:text-gray-400" href="/">About</a></li>
-                        <li className="menuItems mx-4"><a className="md:px-3 md:py-2 hover:text-red-500 active:text-gray-400" href="/">Contact</a></li>
+                        <li className="menuItems md:mr-10"><a className="hover:text-red-500 active:text-gray-400 " href="">Home</a></li>
+                        <li className="menuItems md:mr-10"><a className="hover:text-red-500 active:text-gray-400" href="/">About</a></li>
+                        <li className="menuItems md:mr-10"><a className="hover:text-red-500 active:text-gray-400" href="/">Contact</a></li>
                     </ul>
                 </div>
             </nav>
